@@ -1,0 +1,79 @@
+{
+  "name": "@divinci-ai/do-graph-memory",
+  "version": "0.1.1",
+  "description": "SQLite-backed graph database for agent memory on Cloudflare Durable Objects or Node.js",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./skill-registry": {
+      "types": "./dist/skill-registry/index.d.ts",
+      "import": "./dist/skill-registry/index.js"
+    },
+    "./adapters/durable-object": {
+      "types": "./dist/adapters/durable-object.d.ts",
+      "import": "./dist/adapters/durable-object.js"
+    },
+    "./adapters/better-sqlite3": {
+      "types": "./dist/adapters/better-sqlite3.d.ts",
+      "import": "./dist/adapters/better-sqlite3.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "pnpm build"
+  },
+  "keywords": [
+    "graph-database",
+    "agent-memory",
+    "durable-objects",
+    "sqlite",
+    "cloudflare-workers",
+    "mem0",
+    "graph",
+    "memory"
+  ],
+  "author": "Divinci AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Divinci-AI/do-graph-memory"
+  },
+  "peerDependencies": {
+    "@cloudflare/workers-types": ">=4.0.0",
+    "better-sqlite3": ">=9.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@cloudflare/workers-types": {
+      "optional": true
+    },
+    "better-sqlite3": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.13.0",
+    "better-sqlite3": "^11.8.1",
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
